@@ -44,7 +44,7 @@ $exports['tagOf'] = function($value) {
     if (is_string($value)) return 'String';
     if (is_object($value)) {
         if ($value instanceof \Closure) return 'Function';
-        return 'Object';
+        if (get_class($value) === 'Data\JSDate\PursJSDate') return 'Date'; return 'Object';
     }
     return 'Undefined';
 };
