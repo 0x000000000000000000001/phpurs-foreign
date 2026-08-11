@@ -1,5 +1,9 @@
 <?php
 
+if (!isset($GLOBALS['__Purs_Undefined'])) {
+    $GLOBALS['__Purs_Undefined'] = new \stdClass();
+}
+
 $exports['typeOf'] = function($value) {
     if ($value === null) {
         return 'object';
@@ -16,16 +20,23 @@ $exports['typeOf'] = function($value) {
     if (is_string($value)) {
         return 'string';
     }
+    if ($value === $GLOBALS['__Purs_Undefined']) {
+        return 'undefined';
+    }
     if (is_object($value)) {
         if ($value instanceof \Closure) {
             return 'function';
         }
         return 'object';
     }
+    if ($value === $GLOBALS['__Purs_Undefined']) {
+        return 'undefined';
+    }
     return 'undefined';
 };
 
 $exports['tagOf'] = function($value) {
+    if ($value === $GLOBALS['__Purs_Undefined']) return 'Undefined';
     if ($value === null) return 'Null';
     if (is_array($value)) return 'Array';
     if (is_bool($value)) return 'Boolean';
@@ -43,7 +54,7 @@ $exports['isNull'] = function($value) {
 };
 
 $exports['isUndefined'] = function($value) {
-    return $value === null;
+    return $value === $GLOBALS['__Purs_Undefined'];
 };
 
 $exports['isArray'] = function($value) {
