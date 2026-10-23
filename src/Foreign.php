@@ -4,7 +4,7 @@ if (!isset($GLOBALS['__Purs_Undefined'])) {
     $GLOBALS['__Purs_Undefined'] = new \stdClass();
 }
 
-$exports['typeOf'] = function($value) {
+$exports['typeOf'] = function ($value) {
     if ($value === null) {
         return 'object';
     }
@@ -35,30 +35,47 @@ $exports['typeOf'] = function($value) {
     return 'undefined';
 };
 
-$exports['tagOf'] = function($value) {
-    if ($value === $GLOBALS['__Purs_Undefined']) return 'Undefined';
-    if ($value === null) return 'Null';
-    if (is_array($value)) return 'Array';
-    if (is_bool($value)) return 'Boolean';
-    if (is_int($value) || is_float($value)) return 'Number';
-    if (is_string($value)) return 'String';
+$exports['tagOf'] = function ($value) {
+    if ($value === $GLOBALS['__Purs_Undefined']) {
+        return 'Undefined';
+    }
+    if ($value === null) {
+        return 'Null';
+    }
+    if (is_array($value)) {
+        return array_is_list($value) ? 'Array' : 'Object';
+    }
+    if (is_bool($value)) {
+        return 'Boolean';
+    }
+    if (is_int($value) || is_float($value)) {
+        return 'Number';
+    }
+    if (is_string($value)) {
+        return 'String';
+    }
     if (is_object($value)) {
-        if ($value instanceof \Closure) return 'Function';
-        if (get_class($value) === 'Data\JSDate\PursJSDate') return 'Date'; return 'Object';
+        if ($value instanceof \Closure) {
+            return 'Function';
+        }
+        if (get_class($value) === 'Data\JSDate\PursJSDate') {
+            return 'Date';
+        }
+        return 'Object';
     }
     return 'Undefined';
 };
 
-$exports['isNull'] = function($value) {
+$exports['isNull'] = function ($value) {
     return $value === null;
 };
 
-$exports['isUndefined'] = function($value) {
+$exports['isUndefined'] = function ($value) {
     return $value === $GLOBALS['__Purs_Undefined'];
 };
 
-$exports['isArray'] = function($value) {
-    return is_array($value);
+$exports['isArray'] = function ($value) {
+    return is_array($value) && array_is_list($value);
 };
 
 return $exports;

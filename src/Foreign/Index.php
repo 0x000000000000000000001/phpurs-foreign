@@ -1,6 +1,6 @@
 <?php
 
-$exports['unsafeReadPropImpl'] = function($f, $s, $key, $value) {
+$exports['unsafeReadPropImpl'] = function ($f, $s, $key, $value) {
     if ($value === null || $value === $GLOBALS['__Purs_Undefined']) {
         return $f;
     }
@@ -16,12 +16,12 @@ $exports['unsafeReadPropImpl'] = function($f, $s, $key, $value) {
         }
         // If property is accessed on an object that implements ArrayAccess or similar, we might need special handling.
         // But for normal objects:
-        return $s($GLOBALS['__Purs_Undefined']); 
+        return $s($GLOBALS['__Purs_Undefined']);
     }
     return $s($GLOBALS['__Purs_Undefined']);
 };
 
-$exports['unsafeHasOwnProperty'] = function($prop, $value) {
+$exports['unsafeHasOwnProperty'] = function ($prop, $value) {
     if (is_array($value)) {
         return array_key_exists($prop, $value);
     }
@@ -31,7 +31,7 @@ $exports['unsafeHasOwnProperty'] = function($prop, $value) {
     return false;
 };
 
-$exports['unsafeHasProperty'] = function($prop, $value) {
+$exports['unsafeHasProperty'] = function ($prop, $value) {
     if (is_array($value)) {
         return array_key_exists($prop, $value);
     }

@@ -1,6 +1,6 @@
 <?php
 
-$exports['unsafeKeys'] = function($value) {
+$exports['unsafeKeys'] = function ($value) {
     if (is_array($value)) {
         $keys = array_keys($value);
         return array_map('strval', $keys);
