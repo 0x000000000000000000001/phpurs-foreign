@@ -1,14 +1,18 @@
 <?php
+declare(strict_types=1);
 
-$exports['unsafeKeys'] = function ($value) {
-    if (is_array($value)) {
-        $keys = array_keys($value);
-        return array_map('strval', $keys);
+namespace Foreign\Keys;
+
+/**
+ * @return list<string>
+ */
+function unsafeKeys(mixed $value): array
+{
+    if (\is_array($value)) {
+        return \array_map('strval', \array_keys($value));
     }
-    if (is_object($value)) {
-        return array_keys(get_object_vars($value));
+    if (\is_object($value)) {
+        return \array_map('strval', \array_keys(\get_object_vars($value)));
     }
     return [];
-};
-
-return $exports;
+}

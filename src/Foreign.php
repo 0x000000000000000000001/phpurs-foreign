@@ -1,81 +1,81 @@
 <?php
+declare(strict_types=1);
 
-if (!isset($GLOBALS['__Purs_Undefined'])) {
-    $GLOBALS['__Purs_Undefined'] = new \stdClass();
+namespace Foreign;
+
+function undefinedSentinel(): \stdClass
+{
+    static $sentinel = null;
+    return $sentinel ??= new \stdClass();
 }
 
-$exports['typeOf'] = function ($value) {
-    if ($value === null) {
+function typeOf(mixed $value): string
+{
+    if ($value === null || \is_array($value)) {
         return 'object';
     }
-    if (is_array($value)) {
-        return 'object';
-    }
-    if (is_bool($value)) {
+    if (\is_bool($value)) {
         return 'boolean';
     }
-    if (is_int($value) || is_float($value)) {
+    if (\is_int($value) || \is_float($value)) {
         return 'number';
     }
-    if (is_string($value)) {
+    if (\is_string($value)) {
         return 'string';
     }
-    if ($value === $GLOBALS['__Purs_Undefined']) {
+    if ($value === undefinedSentinel()) {
         return 'undefined';
     }
-    if (is_object($value)) {
-        if ($value instanceof \Closure) {
-            return 'function';
-        }
-        return 'object';
-    }
-    if ($value === $GLOBALS['__Purs_Undefined']) {
-        return 'undefined';
+    if (\is_object($value)) {
+        return $value instanceof \Closure ? 'function' : 'object';
     }
     return 'undefined';
-};
+}
 
-$exports['tagOf'] = function ($value) {
-    if ($value === $GLOBALS['__Purs_Undefined']) {
+function tagOf(mixed $value): string
+{
+    if ($value === undefinedSentinel()) {
         return 'Undefined';
     }
     if ($value === null) {
         return 'Null';
     }
-    if (is_array($value)) {
-        return array_is_list($value) ? 'Array' : 'Object';
+    if (\is_array($value)) {
+        return \array_is_list($value) ? 'Array' : 'Object';
     }
-    if (is_bool($value)) {
+    if (\is_bool($value)) {
         return 'Boolean';
     }
-    if (is_int($value) || is_float($value)) {
+    if (\is_int($value) || \is_float($value)) {
         return 'Number';
     }
-    if (is_string($value)) {
+    if (\is_string($value)) {
         return 'String';
     }
-    if (is_object($value)) {
+    if (\is_object($value)) {
         if ($value instanceof \Closure) {
             return 'Function';
         }
-        if (get_class($value) === 'Data\JSDate\PursJSDate') {
+        $cls = \get_class($value);
+        if ($cls === 'Data\\JSDate\\Ffi\\PursJSDate' || $cls === 'Data\\JSDate\\PursJSDate') {
             return 'Date';
         }
         return 'Object';
     }
     return 'Undefined';
-};
+}
 
-$exports['isNull'] = function ($value) {
+function isNull(mixed $value): bool
+{
     return $value === null;
-};
+}
 
-$exports['isUndefined'] = function ($value) {
-    return $value === $GLOBALS['__Purs_Undefined'];
-};
+function isUndefined(mixed $value): bool
+{
+    return $value === undefinedSentinel();
+}
 
-$exports['isArray'] = function ($value) {
-    return is_array($value) && array_is_list($value);
-};
-
-return $exports;
+function isArray(mixed $value): bool
+{
+    return \is_array($value) && \array_is_list($value);
+}
